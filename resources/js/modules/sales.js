@@ -1,3 +1,6 @@
+import puntoVentaModule from "../modules/puntoVenta";
+import Swal from "sweetalert2";
+const { state: puntoVentaState } = puntoVentaModule;
 const state = {
     user: JSON.parse(localStorage.getItem("user")),
     sucursal: JSON.parse(localStorage.getItem("sucursal")),
@@ -8,7 +11,6 @@ const mutations = {};
 
 const actions = {
     async setProforma({}, data) {
-        console.log('data',data)
         let Idempotency_Key = data.Idempotency_Key;
         let body = {
             ...data,
@@ -28,6 +30,34 @@ const actions = {
         } catch (error) {
             console.error("Error al guardar proforma:", error);
             throw error; // Lo relanzamos para que el componente sepa que falló
+        }
+    },
+    async setVenta({}, data) {
+        let res = {};
+        try {
+            let sucursal = JSON.parse(localStorage.getItem("sucursal"));
+            let body = {
+                ...data,
+                usuario_id: state.user.id,
+                sucursal_id: state.sucursal.id,
+                empresa_id: state.empresa.id,
+                puntoventa_id: puntoVentaState.puntoVentas[0].id,
+            };
+            const response = await axios.post("/api/punto-venta/venta", {
+                venta: body,
+            });
+            res = response.data;
+            if (response.data && response.data.estadoflag) {
+                Swal.fire({
+                    icon: "success",
+                    title: "Confirmación",
+                    text: response.data.mensaje,
+                });
+            } else {
+            }
+            return res;
+        } catch (error) {
+            console.error(error);
         }
     },
 };

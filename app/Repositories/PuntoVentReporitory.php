@@ -54,4 +54,35 @@ class PuntoVentReporitory
             'data'       => json_decode($resultado->detalle, true) ?? []
         ];
     }
+
+    public function guardarVenta(string $venta = '{}')
+    {
+        // Asegurar que si viene vacío o nulo, sea un JSON válido
+        if (empty($venta)) {
+            $venta = '{}';
+        }
+
+        $dataVenta = json_decode($venta, true);
+
+        $resultado = DB::selectOne(
+            "SELECT * FROM fn_guardar_venta(?)",
+            [
+                json_encode($dataVenta) // Convertimos el array de nuevo a string JSON explícito para Postgres
+            ]
+        );
+
+        if (!$resultado) {
+            return [
+                'estadoflag' => false,
+                'mensaje' => 'Error al conectar con la base de datos.',
+                'data' => []
+            ];
+        }
+
+        return [
+            'estadoflag' => (bool) $resultado->estadoflag,
+            'mensaje'    => $resultado->mensaje,
+            'data'       => [] // Como fn_guardar_venta retorna estadoflag, mensaje y tipomensaje, no hay un campo 'detalle'
+        ];
+    }
 }

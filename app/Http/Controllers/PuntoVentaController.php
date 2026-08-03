@@ -27,4 +27,16 @@ class PuntoVentaController extends Controller
 
         return response()->json($puntoVenta);
     }
+    public function guardarVenta(Request $request, PuntoVentReporitory $repository)
+    {
+        $ventaData = $request->input('venta');
+        
+        $jsonString = is_array($ventaData) ? json_encode($ventaData) : $ventaData;
+
+        $puntoVenta = $repository->guardarVenta(
+            $jsonString
+        );
+
+        return response()->json($puntoVenta);
+    }
 }

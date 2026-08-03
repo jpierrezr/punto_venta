@@ -122,6 +122,7 @@ export default {
         this.loginPassword = null;
         this.loadingLogin = null;
         this.errorSucursal = null;
+        this.$refs.frmLogin.resetValidation()
     },
     methods: {
         ...mapActions("authModule", ["login"]),

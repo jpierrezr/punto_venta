@@ -49,10 +49,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/punto-venta/cargar', [PuntoVentaController::class, 'cargarTipoDocumento']);
     Route::get('/punto-venta/obtener-correlativo', [PuntoVentaController::class, 'obtenerSerieCorrelativo']);
     Route::get('/punto-venta/cargar', [PuntoVentaController::class, 'cargarTipoDocumento']);
+    Route::post('/punto-venta/venta', [PuntoVentaController::class, 'guardarVenta'])->middleware('idempotent');
 
 
     Route::post('/punto-venta/proforma', [PuntoVentaController::class, 'guardarProforma'])->middleware('idempotent');
-    Route::post('/punto-venta/venta', [PuntoVentaController::class, 'guardarVenta'])->middleware('idempotent');
     // -------------------- CLIENTE ------------------------//
 
     Route::get('/cliente/cargar', [ClienteController::class, 'cargarCliente']);

@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from "uuid";
 
 const state = {
     puntoVentas: [],
@@ -11,7 +11,7 @@ const mutations = {
     },
     SET_SERIE_CORRELATIVO(state, serieCorrelativo) {
         state.serieCorrelativo = serieCorrelativo;
-    }
+    },
 };
 
 const actions = {
@@ -36,13 +36,16 @@ const actions = {
             console.error("Error al cargar puntos de venta:", error);
         }
     },
-    async obtenerSerieCorrelativo({ commit },filtro) {
+    async obtenerSerieCorrelativo({ commit }, filtro) {
         try {
             let sucursal = JSON.parse(localStorage.getItem("sucursal"));
             filtro.sucursal_id = sucursal.id;
-            const response = await axios.get("/api/punto-venta/obtener-correlativo", {
-                params: { ...filtro },
-            });
+            const response = await axios.get(
+                "/api/punto-venta/obtener-correlativo",
+                {
+                    params: { ...filtro },
+                }
+            );
             if (response.data && response.data.estadoflag) {
                 commit("SET_SERIE_CORRELATIVO", response.data.data);
                 return response.data.data;
@@ -58,6 +61,7 @@ const actions = {
             console.error("Error al cargar puntos de venta:", error);
         }
     },
+    
 };
 export default {
     namespaced: true,

@@ -53,6 +53,7 @@
                             rounded
                             class="my-1 btn-confirm"
                             :loading="loadingVenta"
+                            @click="guardarVenta"
                         >
                             Generar Venta
                         </v-btn>
@@ -174,7 +175,13 @@
                     </v-col>
 
                     <v-col cols="12" class="pt-0">
-                        <div class="scroll-rigth px-2">
+                        <div
+                            :class="
+                                products.length > 6
+                                    ? 'scroll-rigth px-2'
+                                    : 'px-2'
+                            "
+                        >
                             <v-row class="pt-0">
                                 <v-col
                                     class="pt-2"
@@ -269,7 +276,7 @@ export default {
         ]),
         ...mapActions("tipoDocumentoVentaModule", ["cargarTipoDocumentoVenta"]),
         ...mapActions("puntoVentaModule", ["cargarPuntoVentas"]),
-        ...mapActions("sales", ["setProforma"]),
+        ...mapActions("sales", ["setProforma", "setVenta"]),
         async initValue() {
             this.ventas = [
                 {
@@ -366,7 +373,6 @@ export default {
         },
 
         vuelto() {
-            // 🎯 Evitamos errores matemáticos convirtiendo a Number limpiamente
             let pago = Number(this.pagocon) || 0;
             let total = parseFloat(this.calcularTotal()) || 0;
             if (pago === 0) return "0.00";
@@ -390,6 +396,21 @@ export default {
                 title: res.mensaje,
                 html: `Correlativo: ${res.data.anio} - ${res.data.numero}`,
             });
+        },
+        async guardarVenta() {
+            let res = await this.setVenta(this.ventas[this.tabIndex]);
+            if (res.estadoflag) {
+                Swal.fire({
+                    icon: "success",
+                    title: "Confirmación",
+                    text: res.mensaje,
+                });
+            }
+             if (this.ventas.length > 1) {
+                this.ventas.splice(this.tabIndex, 1);
+            } else {
+                this.initValue();
+            }
         },
     },
 
