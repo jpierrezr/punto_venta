@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InventarioController;
+use App\Http\Controllers\MarcaController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\PuntoVentaController;
 use App\Http\Controllers\ReportController;
@@ -65,4 +67,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/productos/listado', [ProductoController::class, 'listadoProductos']);
     // -------------------- PROFORMA ------------------------//
     Route::post('/proforma', [VentaController::class, 'setProforma'])->middleware('idempotent');
+    // -------------------- CATEGORIA ------------------------//
+    Route::get('/categorias/cargar', [CategoriaController::class, 'listarCategorias']);
+    // -------------------- MARCA ------------------------//
+    Route::get('/marcas/cargar', [MarcaController::class, 'listarMarcas']);
 });

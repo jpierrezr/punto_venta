@@ -37,6 +37,11 @@ class ProductoController extends Controller
             $request->query('sucursal_id'),
             $request->query('pagina'),
             $request->query('limite'),
+            $request->query('codigo'),
+            $request->query('nombre'),
+            $request->query('descripcion'),
+            $request->query('categoria'),
+            $request->query('marca')
         );
         return response()->json($productos);
     }

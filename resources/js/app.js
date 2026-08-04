@@ -7,18 +7,15 @@ import "vuetify/dist/vuetify.min.css";
 import App from "./App.vue";
 import router from "./router";
 import "vuetify/dist/vuetify.min.css";
-// 1. Importación de TODOS tus módulos de Vuex
+
 import authModule from "./modules/auth";
-// import dashboardModule from "./modules/dashboard";
 import sales from "./modules/sales";
-// import purchasesModule from "./modules/purchases";
 import productsModule from "./modules/products";
 import tipoDocumentoVentaModule from "./modules/tipoDocumentoVenta";
 import clienteModule from "./modules/cliente";
 import puntoVentaModule from "./modules/puntoVenta";
-// import inventoryModule from "./modules/inventory";
-// import reportsModule from "./modules/reports";
-// import navigationModule from "./modules/navigation";
+import categoriaModule from "./modules/categoria";
+import marcaModule from "./modules/marca.js";
 
 // Importación de tu vista de Login
 import LoginComponent from "./components/LoginView.vue";
@@ -46,15 +43,12 @@ const store = new Vuex.Store({
     modules: {
         authModule: authModule,
         sales: sales,
-        // dashboard: dashboardModule,
-        // sales: salesModule,
-        // purchases: purchasesModule,
         productsModule: productsModule,
         tipoDocumentoVentaModule: tipoDocumentoVentaModule,
         clienteModule: clienteModule,
-        // inventory: inventoryModule,
-        // reports: reportsModule,
         puntoVentaModule: puntoVentaModule,
+        categoriaModule: categoriaModule,
+        marcaModule: marcaModule,
     },
     // Estado global "raíz" heredado
     state: {

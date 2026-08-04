@@ -21,7 +21,7 @@ class ClienteController extends Controller
         return response()->json([$clientes]);
     }
 
-    // Cambia tu función por esta:
+
     public function consultarDniRuc($numero)
     {
         $token = env('TOKEN_APP_DNI_RUC');

@@ -75,12 +75,26 @@ class ProductoRepository
         ?int $sucursalId = null,
         ?int $pagina = null,
         ?int $limite = null,
+        ?string $codigo = null,
+        ?string $nombre = null,
+        ?string $descripcion = null,
+        ?string $categoria = null,
+        ?string $marca = null
     ) {
         $idSucursal = $sucursalId ?? $user->sucursal_id;
 
         $resultado = DB::selectOne(
-            "SELECT * FROM fn_productos_listar(?,?,?)",
-            [$idSucursal, $pagina, $limite]
+            "SELECT * FROM fn_productos_listar(?,?,?,?,?,?,?,?)",
+            [
+                $idSucursal,
+                $pagina,
+                $limite,
+                $codigo,
+                $nombre,
+                $descripcion,
+                $categoria,
+                $marca
+            ]
         );
         if (!$resultado) {
             return [
@@ -91,7 +105,7 @@ class ProductoRepository
         }
         return [
             'estadoflag' => (bool) $resultado->estadoflag,
-            'mensaje'    => $resultado->mensaje,
+            'mensaje'    => $resultado->mensaje . ' - ' . $categoria,
             'data'       => json_decode($resultado->detalle, true) ?? []
         ];
     }
