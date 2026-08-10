@@ -52,103 +52,10 @@ const store = new Vuex.Store({
     },
     // Estado global "raíz" heredado
     state: {
-        suppliers: [],
-        clients: [],
-        products: [],
-        cart: [],
-        purchaseCart: [],
-        selectedBranch: null,
-        selectedClient: null,
-        selectedSupplier: null,
-        reports: {
-            salesByBranch: [],
-            topProducts: [],
-            purchasesByBranch: [],
-            inventorySummary: null,
-            closure: null,
-        },
+        mostrarMenu: false,
     },
-    mutations: {
-        setSuppliers(state, payload) {
-            state.suppliers = payload;
-        },
-        setClients(state, payload) {
-            state.clients = payload;
-        },
-        setProducts(state, payload) {
-            state.products = payload;
-        },
-        setCart(state, payload) {
-            state.cart = payload;
-        },
-        setPurchaseCart(state, payload) {
-            state.purchaseCart = payload;
-        },
-        setSelectedBranch(state, payload) {
-            state.selectedBranch = payload;
-        },
-        setSelectedClient(state, payload) {
-            state.selectedClient = payload;
-        },
-        setSelectedSupplier(state, payload) {
-            state.selectedSupplier = payload;
-        },
-        setReports(state, payload) {
-            state.reports = payload;
-        },
-        addCartItem(state, item) {
-            state.cart.push(item);
-        },
-        removeCartItem(state, index) {
-            state.cart.splice(index, 1);
-        },
-        addPurchaseItem(state, item) {
-            state.purchaseCart.push(item);
-        },
-        removePurchaseItem(state, index) {
-            state.purchaseCart.splice(index, 1);
-        },
-        clearCart(state) {
-            state.cart = [];
-        },
-        clearPurchaseCart(state) {
-            state.purchaseCart = [];
-        },
-    },
-    getters: {
-        cartSubtotal(state) {
-            return state.cart.reduce(
-                (sum, item) => sum + item.precio_unitario * item.cantidad,
-                0
-            );
-        },
-        cartTax(state) {
-            return state.cart.reduce(
-                (sum, item) =>
-                    sum +
-                    ((item.impuesto || 0) / 100) *
-                        item.precio_unitario *
-                        item.cantidad,
-                0
-            );
-        },
-        purchaseSubtotal(state) {
-            return state.purchaseCart.reduce(
-                (sum, item) => sum + item.precio_unitario * item.cantidad,
-                0
-            );
-        },
-        purchaseTax(state) {
-            return state.purchaseCart.reduce(
-                (sum, item) =>
-                    sum +
-                    ((item.impuesto || 0) / 100) *
-                        item.precio_unitario *
-                        item.cantidad,
-                0
-            );
-        },
-    },
+    mutations: {},
+    getters: {},
 });
 
 // Inicialización segura del token de autenticación

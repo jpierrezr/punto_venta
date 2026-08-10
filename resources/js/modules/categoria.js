@@ -14,10 +14,10 @@ const actions = {
             const response = await axios.get("/api/categorias/cargar", {
                 params: { sucursal_id: sucursal.id },
             });
-            console.log("Respuesta de la API de categorías:", response.data);
+
             if (response.data && response.data.estadoflag) {
                 commit("SET_CATEGORIA", response.data.data);
-            }else{
+            } else {
                 commit("SET_CATEGORIA", []);
             }
         } catch (error) {

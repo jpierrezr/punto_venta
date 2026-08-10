@@ -2,12 +2,17 @@
     <v-autocomplete
         :items="marca"
         item-text="marca"
+        item-value="marca"
         v-model="id"
         label="Seleccione una Marca"
         :outlined="outlined"
         :clearable="clearable"
         :dense="dense"
         :disabled="disabled"
+        :rules="rules"
+        :search-input.sync="busqueda"
+        @blur="asignarTextoSiNoExiste"
+        @keydown.enter="asignarTextoSiNoExiste"
     >
     </v-autocomplete>
 </template>
@@ -37,10 +42,14 @@ export default {
             type: Boolean,
             default: false,
         },
+        rules: {
+            type: Array,
+            default: () => [],
+        },
     },
     data() {
         return {
-            // id: "",
+            busqueda: null,
         };
     },
     mounted() {
@@ -50,7 +59,7 @@ export default {
         ...mapState("marcaModule", ["marca"]),
         id: {
             get() {
-                return this.value;
+                return this.value ? this.value.toUpperCase() : null;
             },
             set(val) {
                 this.$emit("input", val);
@@ -59,6 +68,19 @@ export default {
     },
     methods: {
         ...mapActions("marcaModule", ["cargarMarcas"]),
+        asignarTextoSiNoExiste() {
+            if (this.busqueda && this.busqueda.trim() !== "") {
+                const nuevoTexto = this.busqueda.toUpperCase();
+                const existe = this.categoria.some(
+                    (item) => item.categoria === nuevoTexto
+                );
+                if (!existe) {
+                    this.marca.push({ marca: nuevoTexto });
+                }
+                this.id = nuevoTexto;
+                this.busqueda = null;
+            }
+        },
     },
 };
 </script>

@@ -32,6 +32,28 @@
                     :loading="loading"
                     loading-text="Cargando productos..."
                 >
+                    <template v-slot:[`item.action`]="{ item }">
+                        <v-btn
+                            icon
+                            color="warning"
+                            @click="editarProducto(item)"
+                        >
+                            <v-icon>mdi-pencil</v-icon>
+                        </v-btn>
+                    </template>
+                    <template v-slot:[`item.descripcion`]="{ item }">
+                        <span
+                            class="text-truncate-clickable"
+                            @click="toggleDescription(item)"
+                            :title="
+                                item.expanded
+                                    ? 'Haz clic para contraer'
+                                    : 'Haz clic para expandir'
+                            "
+                        >
+                            {{ formatDescription(item) }}
+                        </span>
+                    </template>
                 </v-data-table>
 
                 <v-pagination
@@ -53,18 +75,37 @@
                 :title="title"
                 :tipo="tipo"
                 @cerrarFiltro="drawer = false"
+                v-if="tipo == 'filtrar'"
             />
         </v-navigation-drawer>
+        <v-dialog
+            v-model="dialog"
+            v-if="dialog"
+            persistent
+            :overlay="false"
+            max-width="60%"
+        >
+            <v-card>
+                <NuevoEditarVerProducto
+                    :title="title"
+                    :tipo="tipo"
+                    @cerrarModal="dialog = false"
+                    :item="producto"
+                />
+            </v-card>
+        </v-dialog>
     </v-container>
 </template>
 
 <script>
 import { mapActions, mapState } from "vuex";
 import FiltroProducto from "./FiltrosPre/FiltroProducto.vue";
+import NuevoEditarVerProducto from "./NuevoRegistros/NuevoEditarVerProducto.vue";
 export default {
     name: "ProductosView",
     components: {
         FiltroProducto,
+        NuevoEditarVerProducto,
     },
     data() {
         return {
@@ -72,19 +113,23 @@ export default {
             title: "Filtrar Productos",
             tipo: "filtrar",
             loading: false,
+            dialog: false,
             headers: [
                 { text: "Código", value: "sku" },
-                { text: "Producto", value: "nombre" },
                 { text: "Marca", value: "marca" },
                 { text: "Categoría", value: "categoria" },
-                // { text: "Producto", value: "descripcion" },
+                { text: "Producto", value: "nombre" },
+                { text: "Descripción", value: "descripcion" },
                 { text: "Precio Costo", value: "precio_costo" },
                 { text: "Precio Venta", value: "precio_venta" },
+                { text: "", value: "action" },
             ],
+            producto: {},
         };
     },
     async mounted() {
         this.cargarProductos();
+        this.$store.state.mostrarMenu = false;
     },
     computed: {
         ...mapState("productsModule", [
@@ -126,7 +171,7 @@ export default {
         abrirNuevo() {
             this.title = "Nuevo Producto";
             this.tipo = "nuevo";
-            this.drawer = true;
+            this.dialog = true;
         },
         async limpiarFiltros() {
             await this.listadoProductos({
@@ -139,6 +184,43 @@ export default {
                 marca: null,
             });
         },
+        toggleDescription(item) {
+            if (item.expanded === undefined) {
+                this.$set(item, "expanded", true);
+            } else {
+                item.expanded = !item.expanded;
+            }
+        },
+
+        formatDescription(item) {
+            const limit = 30; // Número de caracteres a mostrar
+            const text = item.descripcion || "";
+
+            if (!text) return "";
+            if (text.length <= limit || item.expanded) {
+                return text;
+            }
+            return text.substring(0, limit) + "...";
+        },
+        editarProducto(item) {
+            console.log(item);
+            this.title = "Editar Producto";
+            this.tipo = "editar";
+            this.producto = { ...item };
+            this.dialog = true;
+        },
     },
 };
 </script>
+
+<style scoped>
+.text-truncate-clickable {
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease;
+}
+
+.text-truncate-clickable:hover {
+    color: #2563eb; /* Azul para resaltar en hover */
+}
+</style>

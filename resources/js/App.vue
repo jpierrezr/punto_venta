@@ -1,6 +1,6 @@
 <template>
     <v-app>
-        <v-navigation-drawer v-model="drawer" app>
+        <v-navigation-drawer v-model="$store.state.mostrarMenu" app>
             <v-list-item color="#F4F7FB">
                 <v-list-item-content>
                     <center>
@@ -58,7 +58,7 @@
         </v-navigation-drawer>
 
         <v-app-bar app color="#1E293B" dark elevation="2">
-            <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+            <v-app-bar-nav-icon @click="$store.state.mostrarMenu = !$store.state.mostrarMenu"></v-app-bar-nav-icon>
 
             <v-toolbar-title>{{ title }}</v-toolbar-title>
         </v-app-bar>
@@ -75,7 +75,6 @@ export default {
     name: "App",
     data() {
         return {
-            drawer: true,
             user: {},
             sucursal: {},
             title: "Punto de Venta",

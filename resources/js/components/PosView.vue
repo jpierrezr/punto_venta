@@ -263,6 +263,7 @@ export default {
     async mounted() {
         this.vendedor = JSON.parse(localStorage.getItem("user")).nombre;
         this.initValue();
+        this.$store.state.mostrarMenu = false;
     },
     computed: {
         ...mapState("productsModule", ["products", "categorias"]),
@@ -406,7 +407,7 @@ export default {
                     text: res.mensaje,
                 });
             }
-             if (this.ventas.length > 1) {
+            if (this.ventas.length > 1) {
                 this.ventas.splice(this.tabIndex, 1);
             } else {
                 this.initValue();

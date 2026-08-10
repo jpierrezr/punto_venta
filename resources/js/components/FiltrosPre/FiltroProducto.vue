@@ -5,6 +5,27 @@
         </p>
         <cargarCategoria class="my-0" :outlined="true" v-model="id_categoria" />
         <cargarMarca class="my-0" :outlined="true" v-model="id_marca" />
+        <v-text-field
+            v-model="codigo"
+            label="Código"
+            outlined
+            dense
+            class="my-0"
+        />
+        <v-text-field
+            v-model="producto"
+            label="Producto"
+            outlined
+            dense
+            class="my-0"
+        />
+        <v-text-field
+            v-model="descripcion"
+            label="Descripción"
+            outlined
+            dense
+            class="my-0"
+        />
         <v-row>
             <v-col cols="12" class="text-right">
                 <v-btn
@@ -63,6 +84,9 @@ export default {
         return {
             id_categoria: null,
             id_marca: null,
+            codigo: null,
+            producto: null,
+            descripcion: null,
         };
     },
     computed: {
@@ -89,9 +113,9 @@ export default {
             await this.listadoProductos({
                 pagina: this.pagina_actual,
                 limite: this.limite_por_pagina,
-                codigo: this.search,
-                nombre: this.search,
-                descripcion: this.search,
+                codigo: this.codigo,
+                nombre: this.producto,
+                descripcion: this.descripcion,
                 categoria: this.id_categoria,
                 marca: this.id_marca,
             });
