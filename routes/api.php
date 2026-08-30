@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FileController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\MarcaController;
 use App\Http\Controllers\ProductoController;
@@ -71,4 +72,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/categorias/cargar', [CategoriaController::class, 'listarCategorias']);
     // -------------------- MARCA ------------------------//
     Route::get('/marcas/cargar', [MarcaController::class, 'listarMarcas']);
+    // -------------------- FILES ------------------------//
+    Route::post('/upload-image', [FileController::class, 'uploadImage']);
 });

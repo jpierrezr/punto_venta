@@ -296,8 +296,36 @@ export default {
 </script>
 
 <style scoped>
-/* Estilo opcional para ajustar los inputs compactos dentro de la tabla */
-.v-text-field--outlined >>> .v-input__control {
-    padding: 0;
-}
+/* =========================================================
+   POS — Diseño profesional / Paleta corporativa
+   Verde #18B281 | Magenta #E23853 | Ocre #DAC45B
+   Violeta #7A398C | Platino #E4E7EB | Navy #153F5E
+   ========================================================= */
+.v-container { background:#f4f7f9; }
+.pos-card { background:#fff; border:1px solid #e4e7eb; border-radius:14px; box-shadow:0 6px 22px rgba(21,63,94,.06); }
+.v-container > .v-row:first-child { margin-bottom:4px; }
+.v-container > .v-row:first-child .v-col:first-child { padding:20px 24px 8px; }
+.v-container > .v-row:first-child .v-col:last-child { padding:20px 24px 8px; }
+.v-container > .v-row:first-child .v-col:first-child:before { content:'PUNTO DE VENTA'; display:block; color:#18B281; font-size:10px; font-weight:900; letter-spacing:1.6px; margin-bottom:5px; }
+.v-container > .v-row:first-child .v-col:first-child:after { content:'Datos de la operación'; display:block; color:#153F5E; font-size:24px; font-weight:800; margin-bottom:10px; }
+.v-container > .v-row:first-child .v-col:first-child .v-row { position:relative; }
+.v-container > .v-row:first-child .v-col:first-child .v-row:before { content:'Configura el documento y selecciona el cliente'; position:absolute; left:0; top:-3px; color:#7c8b98; font-size:12px; }
+.v-container > .v-row:first-child .v-col:first-child .v-row .v-col { padding-top:24px !important; }
+.v-container > .v-row:first-child .v-col:last-child center { background:#153F5E; border-radius:13px; padding:14px 16px 12px; box-shadow:0 7px 18px rgba(21,63,94,.12); }
+.v-container > .v-row:first-child .v-col:last-child center span { color:#fff; }
+.v-container > .v-row:first-child .v-col:last-child center p:first-child { margin:0 0 8px !important; font-size:18px !important; letter-spacing:.4px; }
+.v-container > .v-row:first-child .v-col:last-child center p:last-child { margin:0 auto !important; width:auto !important; display:inline-block; padding:4px 11px !important; border-radius:20px !important; background:#DAC45B !important; color:#153F5E; font-size:10px !important; font-weight:900; text-transform:uppercase; letter-spacing:.7px; }
+::v-deep .v-autocomplete .v-input__slot { min-height:46px !important; border-radius:9px !important; background:#fff !important; }
+::v-deep .v-autocomplete.v-text-field--outlined fieldset { border-color:#dce3e8 !important; }
+::v-deep .v-autocomplete.v-text-field--outlined.v-input--is-focused fieldset { border-color:#18B281 !important; }
+.v-btn[color="primary"] { background:#18B281 !important; border-radius:8px; text-transform:none; font-weight:800; }
+.tblProductosEstilo { margin:18px 0 !important; border:1px solid #e4e7eb; border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 6px 22px rgba(21,63,94,.06); }
+::v-deep .tblProductosEstilo thead th { background:#f6f8fa !important; color:#667785 !important; font-size:10px !important; font-weight:900 !important; text-transform:uppercase; letter-spacing:.5px; height:42px !important; border-bottom:1px solid #e4e7eb !important; }
+::v-deep .tblProductosEstilo tbody td { color:#425466; height:54px !important; font-size:12px; border-bottom:1px solid #edf1f4 !important; }
+::v-deep .tblProductosEstilo tbody tr:hover { background:#f8fbfa !important; }
+::v-deep .tblProductosEstilo .v-text-field--outlined .v-input__slot { min-height:34px !important; border-radius:7px !important; }
+::v-deep .tblProductosEstilo .green--text { color:#18B281 !important; }
+::v-deep .tblProductosEstilo .v-btn--icon[color="red"] { color:#E23853 !important; background:rgba(226,56,83,.07); }
+.v-card { border-radius:14px; }
+@media(max-width:700px){ .v-container{padding:12px !important;} .v-container > .v-row:first-child .v-col:first-child,.v-container > .v-row:first-child .v-col:last-child{padding:12px !important;} }
 </style>

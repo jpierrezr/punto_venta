@@ -124,7 +124,9 @@ export default {
                 { text: "Precio Venta", value: "precio_venta" },
                 { text: "", value: "action" },
             ],
-            producto: {},
+            producto: {
+                id: null,
+            },
         };
     },
     async mounted() {
@@ -171,6 +173,24 @@ export default {
         abrirNuevo() {
             this.title = "Nuevo Producto";
             this.tipo = "nuevo";
+
+            // 💡 SOLUCIÓN: Limpiar/reiniciar el objeto producto a su estado inicial
+            this.producto = {
+                id: null,
+                categoria: null,
+                id_marca: null,
+                sku: null,
+                producto: null,
+                descripcion: null,
+                precio_costo: 0,
+                precio_venta: 0,
+                fecha_vencimiento: null,
+                urlimg: null,
+                tienepresentacion: false,
+                controlastock: true,
+                stock_minimo: 1,
+            };
+
             this.dialog = true;
         },
         async limpiarFiltros() {

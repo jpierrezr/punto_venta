@@ -37,18 +37,13 @@
                             :rules="reglasRequerido"
                         />
                     </v-col>
-                    <v-col
-                        cols="12"
-                        md="6"
-                        v-if="tipo != 'nuevo'"
-                        class="my-0 py-1"
-                    >
+                    <v-col cols="12" md="6" class="my-0 py-1">
                         <v-text-field
                             v-model="item.sku"
                             label="Código"
                             outlined
                             dense
-                            hide-details
+                            disabled
                             class="my-0"
                         />
                     </v-col>
@@ -72,16 +67,6 @@
                             dense
                         />
                     </v-col>
-
-                    <v-col cols="12" md="6" class="">
-                        <v-text-field
-                            v-model="item.stock_minimo"
-                            label="Stock Mínimo"
-                            outlined
-                            dense
-                        />
-                    </v-col>
-
                     <v-col
                         cols="12"
                         md="6"
@@ -92,21 +77,48 @@
                             v-model="item.controlastock"
                             dense
                             hide-details
-                            class="mt-0 pt-0 my-0"
+                            class="mr-5"
                         ></v-checkbox>
                     </v-col>
                     <v-col
                         cols="12"
                         md="6"
                         class="my-0 py-1 d-flex align-center"
+                        v-if="item.controlastock"
                     >
-                        <v-checkbox
-                            label="Tiene Presentación"
-                            v-model="item.tienepresentacion"
+                        <v-text-field
+                            v-model="item.stock_minimo"
+                            label="Stock Mínimo"
+                            outlined
                             dense
                             hide-details
-                            class="mt-0 pt-0 my-0"
-                        ></v-checkbox>
+                            type="number"
+                            step="0.01"
+                            style="max-width: 200px"
+                            suffix="ud(s)"
+                        />
+                    </v-col>
+                </v-row>
+                <v-row align="center" class="mt-2">
+                    <v-col cols="12" md="6" class="my-0 py-1 d-flex">
+                        <v-file-input
+                            v-model="file"
+                            label="Subir Imagen Referencia"
+                            outlined
+                            dense
+                            accept="image/*"
+                            prepend-icon="mdi-camera"
+                            :loading="cargandoImagen"
+                            :disabled="cargandoImagen"
+                            @change="subirArchivo"
+                        />
+                    </v-col>
+                    <v-col cols="12" md="6" class="my-0 py-1 d-flex">
+                        <v-img
+                            class="my-2"
+                            :src="item.urlimg"
+                            max-width="100"
+                        ></v-img>
                     </v-col>
                 </v-row>
 
@@ -172,6 +184,22 @@
                         />
                     </v-col>
                 </v-row>
+                <v-row>
+                    <v-col
+                        cols="12"
+                        md="6"
+                        class="my-0 py-1 d-flex align-center"
+                    >
+                        <v-checkbox
+                            label="Tiene Presentación"
+                            v-model="item.tienepresentacion"
+                            dense
+                            hide-details
+                            class="mt-0 pt-0 my-0"
+                        ></v-checkbox>
+                    </v-col>
+                </v-row>
+
                 <v-row v-if="item.tienepresentacion">
                     <v-col
                         cols="12"
@@ -224,8 +252,9 @@
                 dense
                 hide-details
                 style="max-width: 120px"
+                v-if="item.id"
             ></v-text-field>
-            <v-btn color="success">
+            <v-btn color="success" v-if="item.id">
                 <v-icon>mdi-printer</v-icon> Cod. Barra
             </v-btn>
             <v-spacer></v-spacer>
@@ -255,7 +284,6 @@
 import { mapActions, mapState } from "vuex";
 import cargarCategoria from "../Comun/CargarCategoria.vue";
 import cargarMarca from "../Comun/CargarMarca.vue";
-import { VCardText } from "vuetify/lib";
 
 export default {
     name: "FiltroProducto",
@@ -271,6 +299,7 @@ export default {
         item: {
             type: Object,
             default: () => ({
+                id: null,
                 categoria: null,
                 id_marca: null,
                 sku: null,
@@ -329,7 +358,12 @@ export default {
                     precioventa: 0,
                 },
             ],
+            file: null,
+            cargandoImagen: false,
         };
+    },
+    beforeMount() {
+        // this.item.urlimg = "";
     },
     computed: {
         ...mapState("productsModule", [
@@ -349,6 +383,7 @@ export default {
     },
     methods: {
         ...mapActions("productsModule", ["listadoProductos"]),
+        ...mapActions("fileModule", ["cargarImgProducto"]),
 
         calcularPrecioVenta() {
             const precioCosto = parseFloat(this.item.precio_costo);
@@ -373,6 +408,63 @@ export default {
         registro() {
             if (this.$refs.formNuevoRegistro.validate()) {
                 // Lógica para registrar el producto
+            }
+        },
+
+        async subirArchivo() {
+            // 1. Si no hay archivo seleccionado (ej. limpió el v-file-input)
+            if (!this.file) {
+                this.item.urlimg = "";
+                return;
+            }
+
+            // 2. Definir tipos MIME de imagen permitidos
+            const tiposPermitidos = [
+                "image/jpeg",
+                "image/png",
+                "image/jpg",
+                "image/webp",
+            ];
+
+            // 3. Validar si el archivo es una imagen válida
+            if (
+                !this.file.type ||
+                !tiposPermitidos.includes(this.file.type.toLowerCase())
+            ) {
+                // Notificación al usuario (ajusta según tu librería de alertas o snackbar)
+                alert(
+                    "Por favor, selecciona un archivo de imagen válido (.jpg, .jpeg, .png, .webp)"
+                );
+
+                // Limpiamos el v-model del input
+                this.file = null;
+                return;
+            }
+
+            // const tamanoMaximoMB = 10;
+            // if (this.file.size > tamanoMaximoMB * 1024 * 1024) {
+            //     alert(`La imagen no debe pesar más de ${tamanoMaximoMB} MB.`);
+            //     this.file = null;
+            //     return;
+            // }
+
+            // 5. Si pasa las validaciones, procede a subir la imagen
+            this.cargandoImagen = true;
+
+            try {
+                const res = await this.cargarImgProducto(this.file);
+
+                if (res && res.estadoflag) {
+                    // Guardamos la URL o ruta devuelta por el servidor
+                    this.item.urlimg = res.detalle.url;
+                    console.log("Imagen subida con éxito:", res.detalle.url);
+                } else {
+                    console.error("Error del backend:", res.mensaje);
+                }
+            } catch (error) {
+                console.error("Error al intentar subir la imagen:", error);
+            } finally {
+                this.cargandoImagen = false;
             }
         },
     },

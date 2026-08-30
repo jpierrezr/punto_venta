@@ -209,98 +209,20 @@ export default {
 </script>
 
 <style scoped>
-/* Contenedor de pantalla completa que maneja la imagen con la capa oscura */
-.login-wrapper {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(67, 72, 115, 0.55)),
-        url("/images/fondo_post.png") no-repeat center center;
-    background-size: cover;
-    z-index: 999;
-}
-
-/* Forzamos a que el slider de Vuetify no meta fondos raros ni scrolls */
-.window-transparent {
-    background: transparent !important;
-    width: 100%;
-    max-width: 410px;
-    overflow: visible !important;
-}
-
-/* El panel con efecto desenfoque translúcido (Glassmorphism) */
-.panel {
-    text-align: center;
-    align-items: center;
-    align-content: center;
-    min-height: 450px;
-
-    width: 100%;
-    padding: 32px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.75) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-    /* Asegura que el blur se mueva correctamente junto con el slide */
-    transform: translate3d(0, 0, 0);
-}
-
-label {
-    display: block;
-    margin-bottom: 12px;
-    font-weight: bold;
-    color: #2c3e50;
-}
-
-input {
-    width: 100%;
-    padding: 11px;
-    margin-top: 5px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    background: #f8fafc !important;
-    color: #334155;
-    transition: border 0.2s;
-}
-
-input:focus {
-    outline: none;
-    border-color: #4caf50;
-}
-
-h1 {
-    font-size: 28px;
-    font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 4px;
-}
-
-p {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 24px;
-}
-
-.v-btn {
-    text-transform: uppercase;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-::v-deep .v-text-field--outlined .v-input__control .v-input__slot {
-    background: #ffffff !important;
-    border-radius: 6px !important;
-}
-
-/* También nos aseguramos de que el input de texto interno sea blanco */
-::v-deep .v-autocomplete input {
-    background: #ffffff !important;
-}
+.login-wrapper{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 20%,rgba(24,178,129,.18),transparent 28%),radial-gradient(circle at 85% 80%,rgba(122,57,140,.2),transparent 30%),#153F5E;z-index:999;overflow:auto;}
+.window-transparent{background:transparent!important;width:100%;max-width:430px;overflow:visible!important;}
+.panel{box-sizing:border-box;text-align:left;min-height:450px;width:100%;padding:42px 44px;border-radius:18px;background:rgba(255,255,255,.97)!important;border:1px solid rgba(255,255,255,.4);box-shadow:0 24px 65px rgba(5,27,43,.3);transform:translate3d(0,0,0);}
+.panel:before{content:'PUNTO DE VENTA';display:block;color:#18B281;font-size:10px;font-weight:900;letter-spacing:1.8px;margin-bottom:7px;}
+h1{font-size:28px!important;font-weight:900!important;color:#153F5E!important;line-height:1.2;margin:0 0 7px!important;}
+.panel>p{color:#7d8c98!important;font-size:13px!important;line-height:1.5;margin:0 0 27px!important;}
+::v-deep .v-text-field--outlined .v-input__slot{min-height:49px!important;border-radius:9px!important;background:#f8fafb!important;}
+::v-deep .v-text-field--outlined fieldset{border-color:#dce4e9!important;}
+::v-deep .v-text-field--outlined.v-input--is-focused fieldset{border-color:#18B281!important;border-width:1.5px!important;}
+::v-deep .v-text-field .v-input__icon .v-icon{color:#8796a2!important;}
+.v-btn.success{min-height:49px!important;border-radius:9px!important;background:#18B281!important;color:#fff!important;font-weight:900!important;text-transform:none!important;letter-spacing:.2px!important;box-shadow:0 8px 18px rgba(24,178,129,.2)!important;}
+.v-btn.error{min-height:43px!important;border-radius:9px!important;background:#fff!important;color:#E23853!important;border:1px solid rgba(226,56,83,.25);box-shadow:none!important;}
+.v-alert{border-radius:8px!important;margin-top:14px!important;}
+.text-right{margin-top:19px!important;text-align:center!important;}
+.text-right a{color:#7A398C!important;font-size:12px!important;font-weight:800!important;}
+@media(max-width:600px){.login-wrapper{padding:14px}.panel{padding:32px 24px;border-radius:15px;}.window-transparent{max-width:430px;}}
 </style>

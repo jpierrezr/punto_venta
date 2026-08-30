@@ -16,6 +16,7 @@ import clienteModule from "./modules/cliente";
 import puntoVentaModule from "./modules/puntoVenta";
 import categoriaModule from "./modules/categoria";
 import marcaModule from "./modules/marca.js";
+import fileModule from "./modules/file.js";
 
 // Importación de tu vista de Login
 import LoginComponent from "./components/LoginView.vue";
@@ -49,6 +50,7 @@ const store = new Vuex.Store({
         puntoVentaModule: puntoVentaModule,
         categoriaModule: categoriaModule,
         marcaModule: marcaModule,
+        fileModule: fileModule,
     },
     // Estado global "raíz" heredado
     state: {
