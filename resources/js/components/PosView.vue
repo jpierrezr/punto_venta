@@ -629,9 +629,6 @@ export default {
 </script>
 
 <style scoped>
-/* =========================================================
-   VARIABLES
-========================================================= */
 .pos-container {
     --green: #18b281;
     --red: #e23853;
@@ -639,123 +636,9 @@ export default {
     --purple: #7a398c;
     --platinum: #e4e7eb;
     --navy: #153f5e;
-
     min-height: 100vh;
     padding: 1rem 28px 32px;
     background: #f4f7f9;
-}
-
-/* =========================================================
-   HEADER
-========================================================= */
-.pos-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 22px;
-}
-
-.header-title {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.header-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 48px;
-    height: 48px;
-
-    border-radius: 12px;
-
-    color: #ffffff;
-    background: var(--navy);
-
-    box-shadow: 0 8px 18px rgba(21, 63, 94, 0.18);
-}
-
-.header-overline {
-    display: block;
-
-    color: var(--green);
-
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1.7px;
-}
-
-.header-title h1 {
-    margin: 2px 0 2px;
-
-    color: var(--navy);
-
-    font-size: 25px;
-    line-height: 1.2;
-    font-weight: 900;
-}
-
-.header-title p {
-    margin: 0;
-
-    color: #7d8b97;
-
-    font-size: 12px;
-}
-
-.operator-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    min-width: 190px;
-    padding: 10px 14px;
-
-    border: 1px solid var(--platinum);
-    border-radius: 11px;
-
-    background: #ffffff;
-}
-
-.operator-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 36px;
-    height: 36px;
-
-    border-radius: 9px;
-
-    color: var(--navy);
-    background: rgba(21, 63, 94, 0.08);
-}
-
-.operator-info span {
-    display: block;
-
-    color: #94a0aa;
-
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.operator-info strong {
-    display: block;
-
-    max-width: 130px;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
-    color: var(--navy);
-
-    font-size: 12px;
 }
 
 /* =========================================================
@@ -767,9 +650,7 @@ export default {
 .summary-card {
     border: 1px solid var(--platinum) !important;
     border-radius: 14px !important;
-
     background: #ffffff !important;
-
     box-shadow: 0 5px 20px rgba(21, 63, 94, 0.055) !important;
 }
 
@@ -796,10 +677,8 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 38px;
     height: 38px;
-
     border-radius: 10px;
 }
 
@@ -816,9 +695,7 @@ export default {
 .sales-title h2,
 .products-title h2 {
     margin: 0;
-
     color: var(--navy);
-
     font-size: 15px;
     font-weight: 900;
 }
@@ -826,32 +703,24 @@ export default {
 .sales-title span,
 .products-title span {
     display: block;
-
     margin-top: 2px;
-
     color: #8a98a3;
-
     font-size: 11px;
 }
 
 .new-sale-btn {
     border-radius: 8px !important;
-
     color: #ffffff !important;
     background: var(--green) !important;
-
     font-size: 11px;
     font-weight: 800;
-
     text-transform: none;
 }
 
 .sale-tabs-wrapper {
     padding: 0 20px;
-
     border-top: 1px solid #eef1f3;
     border-bottom: 1px solid #e5eaed;
-
     background: #f8fafb;
 }
 
@@ -862,12 +731,9 @@ export default {
 ::v-deep .sale-tabs .v-tab {
     min-width: 110px;
     height: 45px;
-
     color: #7b8994 !important;
-
     font-size: 11px;
     font-weight: 800;
-
     text-transform: none;
 }
 
@@ -879,17 +745,12 @@ export default {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 20px;
     height: 20px;
-
     margin-right: 7px;
-
     border-radius: 50%;
-
     color: var(--navy);
     background: var(--platinum);
-
     font-size: 9px;
     font-weight: 900;
 }
@@ -922,11 +783,8 @@ export default {
     display: flex;
     align-items: center;
     gap: 7px;
-
     margin-bottom: 13px;
-
     color: var(--navy);
-
     font-size: 12px;
     font-weight: 900;
 }
@@ -938,15 +796,11 @@ export default {
 .secondary-action,
 .cancel-action {
     min-height: 39px !important;
-
     border-radius: 8px !important;
-
     color: var(--navy) !important;
     background: #f2f5f7 !important;
-
     font-size: 10px;
     font-weight: 800;
-
     text-transform: none;
 }
 
@@ -961,19 +815,13 @@ export default {
 
 .confirm-action {
     min-height: 47px !important;
-
     margin-top: 8px;
-
     border-radius: 9px !important;
-
     color: #ffffff !important;
     background: var(--green) !important;
-
     font-size: 12px;
     font-weight: 900;
-
     text-transform: none;
-
     box-shadow: 0 7px 16px rgba(24, 178, 129, 0.2) !important;
 }
 
@@ -996,7 +844,6 @@ export default {
 
 .summary-header span {
     color: var(--green);
-
     font-size: 9px;
     font-weight: 900;
     letter-spacing: 1.3px;
@@ -1004,9 +851,7 @@ export default {
 
 .summary-header h3 {
     margin: 2px 0 0;
-
     color: var(--navy);
-
     font-size: 14px;
     font-weight: 900;
 }
@@ -1015,12 +860,9 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 36px;
     height: 36px;
-
     border-radius: 9px;
-
     color: var(--navy);
     background: rgba(21, 63, 94, 0.08);
 }
@@ -1032,11 +874,8 @@ export default {
 .summary-line {
     display: flex;
     justify-content: space-between;
-
     padding: 7px 0;
-
     color: #687784;
-
     font-size: 11px;
 }
 
@@ -1052,17 +891,14 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     margin-top: 7px;
     padding: 13px 0;
-
     border-top: 1px solid var(--platinum);
     border-bottom: 1px solid var(--platinum);
 }
 
 .total-line span {
     color: #82909b;
-
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 1px;
@@ -1070,7 +906,6 @@ export default {
 
 .total-line strong {
     color: var(--navy);
-
     font-size: 23px;
     font-weight: 900;
 }
@@ -1079,7 +914,6 @@ export default {
     display: flex;
     align-items: center;
     gap: 10px;
-
     margin-top: 15px;
 }
 
@@ -1089,7 +923,6 @@ export default {
 
 ::v-deep .payment-field .v-input__slot {
     min-height: 42px !important;
-
     border-radius: 8px !important;
 }
 
@@ -1105,12 +938,9 @@ export default {
     display: flex;
     flex-direction: column;
     justify-content: center;
-
     min-width: 105px;
     min-height: 42px;
-
     padding: 5px 10px;
-
     border-radius: 8px;
 }
 
@@ -1145,14 +975,10 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-
     min-width: 28px;
     height: 28px;
-
     padding: 0 8px;
-
     border-radius: 8px;
-
     color: var(--purple);
     background: rgba(122, 57, 140, 0.09);
 
@@ -1162,12 +988,9 @@ export default {
 
 .seller-info {
     display: flex;
-
     margin: 0 18px 14px;
     padding: 12px;
-
     border-radius: 9px;
-
     background: #f6f8fa;
 }
 
@@ -1178,9 +1001,7 @@ export default {
 
 .seller-field span {
     display: block;
-
     color: #94a0aa;
-
     font-size: 8px;
     font-weight: 900;
     letter-spacing: 0.8px;
@@ -1188,23 +1009,17 @@ export default {
 
 .seller-field strong {
     display: block;
-
     margin-top: 3px;
-
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-
     color: var(--navy);
-
     font-size: 11px;
 }
 
 .seller-divider {
     width: 1px;
-
     margin: 0 12px;
-
     background: #dfe5e9;
 }
 
@@ -1218,9 +1033,7 @@ export default {
 
 ::v-deep .product-search .v-input__slot {
     min-height: 42px !important;
-
     border-radius: 9px !important;
-
     background: #ffffff !important;
 }
 
@@ -1240,20 +1053,17 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     margin-bottom: 4px;
 }
 
 .categories-title span {
     color: var(--navy);
-
     font-size: 10px;
     font-weight: 900;
 }
 
 .categories-title small {
     color: #a0aab2;
-
     font-size: 8px;
 }
 
@@ -1264,14 +1074,11 @@ export default {
 ::v-deep .category-tabs .v-tab {
     min-width: auto;
     height: 34px;
-
     padding: 0 10px;
-
     color: #7d8b96 !important;
 
     font-size: 10px;
     font-weight: 800;
-
     text-transform: none;
 }
 
@@ -1288,9 +1095,7 @@ export default {
 ========================================================= */
 .products-scroll {
     max-height: 530px;
-
     padding: 8px 12px 14px;
-
     overflow-y: auto;
     overflow-x: hidden;
 }
@@ -1309,53 +1114,38 @@ export default {
 
 .product-item {
     position: relative;
-
     min-height: 172px;
-
     padding: 8px;
-
     border: 1px solid #e5eaed;
     border-radius: 10px;
-
     background: #ffffff;
-
     cursor: pointer;
-
     transition: transform 0.16s ease, box-shadow 0.16s ease,
         border-color 0.16s ease;
 }
 
 .product-item:hover {
     transform: translateY(-2px);
-
     border-color: rgba(24, 178, 129, 0.45);
-
     box-shadow: 0 7px 18px rgba(21, 63, 94, 0.1);
 }
 
 .product-price {
     display: inline-block;
-
     padding: 4px 7px;
-
     border-radius: 6px;
-
     color: #ffffff;
     background: var(--navy);
-
     font-size: 12px;
     font-weight: 900;
 }
 
 .product-image-wrapper {
     position: relative;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     height: 91px;
-
     margin: 4px 0;
 }
 
@@ -1367,23 +1157,16 @@ export default {
     position: absolute;
     right: 1px;
     bottom: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 24px;
     height: 24px;
-
     border-radius: 7px;
-
     color: #ffffff;
     background: var(--green);
-
     opacity: 0;
-
     transform: scale(0.85);
-
     transition: opacity 0.15s ease, transform 0.15s ease;
 }
 

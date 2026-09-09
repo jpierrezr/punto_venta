@@ -55,6 +55,7 @@ const store = new Vuex.Store({
     // Estado global "raíz" heredado
     state: {
         mostrarMenu: false,
+        title:"Punto de Venta"
     },
     mutations: {},
     getters: {},
